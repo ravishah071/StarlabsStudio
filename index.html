@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi Shah | App Developer</title>
+    <style>
+        :root {
+            --bg-color: #050508;
+            --neon-primary: #00f3ff;
+            --neon-secondary: #ff00ff;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .background-effects {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050508 100%);
+        }
+
+        /* Applying a Liquid Glassmorphism aesthetic */
+        .glass-container {
+            background: rgba(20, 20, 30, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 0, 255, 0.05);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-container:hover {
+            transform: translateY(-5px);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 243, 255, 0.15);
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-primary), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        h2 {
+            margin: 0 0 40px 0;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .app-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 16px;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);
+        }
+
+        /* Subtle glowing gradient animation */
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, rgba(255, 0, 255, 0.4));
+            animation: rotate 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .app-content {
+            position: relative;
+            z-index: 1;
+            background: rgba(10, 10, 15, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .app-title {
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-secondary);
+            letter-spacing: 1px;
+        }
+
+        .app-desc {
+            margin: 0 0 25px 0;
+            font-size: 0.95rem;
+            color: #bbb;
+            line-height: 1.4;
+        }
+
+        .play-store-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: transparent;
+            color: var(--neon-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 2px solid var(--neon-primary);
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .play-store-btn:hover {
+            background: var(--neon-primary);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-primary), inset 0 0 15px var(--neon-primary);
+            text-shadow: none;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile responsiveness adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .glass-container { padding: 40px 20px; width: 95%; }
+            .app-title { font-size: 1.4rem; }
+            .play-store-btn { padding: 12px 20px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-effects"></div>
+    
+    <div class="glass-container">
+        <h1>Ravi Shah</h1>
+        <h2>Tech Lead & App Developer</h2>
+        
+        <div class="app-card">
+            <div class="app-content">
+                <h3 class="app-title">Tap a Tap Rush</h3>
+                <p class="app-desc">Experience the ultimate neon-fueled arcade action.</p>
+                <a href="https://play.google.com/store/apps/details?id=com.starlabs.tapataprush" target="_blank" class="play-store-btn">
+                    View on Play Store
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Starlabs Studio. All rights reserved.
+    </div>
+</body>
+</html>
